@@ -1,0 +1,58 @@
+# Document Intelligence System — default configuration
+seed: 42
+
+dataset:
+  name: cnn_dailymail
+  config: "3.0.0"
+
+data:
+  # Articles used to fit topic clustering (train split only; no eval leakage)
+  max_train_for_topic_fit: 3000
+  # Documents to run through summarization + insights + ROUGE (test split)
+  max_eval_samples: 200
+  min_article_chars: 200
+
+model:
+  summarization_model: sshleifer/distilbart-cnn-12-6
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  max_input_tokens: 1024
+  max_summary_tokens: 160
+  min_summary_tokens: 12
+  summary_batch_size: 8
+  num_beams: 2
+  length_penalty: 1.0
+  no_repeat_ngram_size: 3
+  torch_dtype: float32
+
+topics:
+  n_clusters: 10
+  random_state: 42
+  max_features_label: 12
+
+keywords:
+  keyphrase_ngram_range: [1, 2]
+  top_n: 8
+  max_features: 60000
+
+# Throughput / parallelism (tune per machine)
+performance:
+  # Run topic predict, summarization, and keyword transform concurrently when safe
+  parallel_stages: true
+  # When both summarizer and sentence-transformers use CUDA, stages run sequentially (OOM-safe)
+  embedding_batch_size: 64
+  diversity_encode_batch_size: 64
+  cluster_label_max_workers: 4
+  keyword_max_workers: 4
+  min_rows_for_parallel_keywords: 48
+  show_encoder_progress: false
+  log_level: INFO
+
+ranking:
+  keyword_weight: 0.35
+  compression_weight: 0.25
+  length_weight: 0.20
+  topic_rarity_weight: 0.20
+  high_signal_percentile: 0.75
+
+outputs:
+  dir: outputs

@@ -1,0 +1,45 @@
+{
+  "dataset": "cnn_dailymail",
+  "config": "3.0.0",
+  "eval_split": "test",
+  "num_documents": 8,
+  "summarization_model": "sshleifer/distilbart-cnn-12-6",
+  "rouge": {
+    "rouge1": {
+      "precision": 0.36897218704480184,
+      "recall": 0.5373700515576946,
+      "fmeasure": 0.434335487328406
+    },
+    "rouge2": {
+      "precision": 0.14391296669346546,
+      "recall": 0.21104974040157268,
+      "fmeasure": 0.169626420481651
+    },
+    "rougeL": {
+      "precision": 0.2157544101901966,
+      "recall": 0.3193720222521611,
+      "fmeasure": 0.25571417473905017
+    }
+  },
+  "summary_diversity": {
+    "mean_cosine_distance": 0.9029733556588846,
+    "pairs_used": 28.0
+  },
+  "qualitative_examples": [
+    {
+      "document_id": "test_7",
+      "reference": "New video features an Australian doctor called Abu Yusuf al-Australi . The doctor calls on foreigners with training to join the ISIS health service . He is seen handling babies while dressed in western-style surgical scrubs . The video appears to be mimicking Britain's National Health Service . Nine British medical students recently travelled to Syria to join ISIS .",
+      "prediction": "An Australian doctor is the face of the latest Islamic State propaganda video in which the terrorist organisation announces the launch of its own health service in Syria . The video shows a man with an Australian accent who calls himself 'Abu Yusuf' and calls on foreign doctors to travel to the ISIS stronghold Raqqa to help launch the Islamic State Health Service . The vision shows Yusuf handling babies in a maternity ward while wearing western-style blue surgical scrubs and a stethoscope . He claims to be sad he delayed travelling to Syria for so long ."
+    },
+    {
+      "document_id": "test_0",
+      "reference": "CNN's Dr. Sanjay Gupta says we should legalize medical marijuana now . He says he knows how easy it is do nothing \"because I did nothing for too long\"",
+      "prediction": "John Sutter: I see signs of a revolution everywhere in the news, op-ed pages, and on state ballots . He says a majority of Americans favor medical marijuana legalization, with 77% supporting it for medical purposes . Sutter says he has seen the revolution in surprising places, including among his own family ."
+    },
+    {
+      "document_id": "test_5",
+      "reference": "Floyd Mayweather will fight Manny Pacquiao in Las Vegas on May 2 . The bout is expected to generate $300 million in revenue . Iyanna Mayweather has been in training camp with her father Floyd .",
+      "prediction": "Floyd Mayweather vs Manny Pacquiao is billed as the most lucrative bout in boxing history . Floyd Mayweather and Manny Pacziao will fight in Las Vegas on May 2 . Iyanna Mayweather has been spending time in her father Floyd's training camp . I'm amazed by her dad's work ethic in the gym and is amazed by his jump rump skills ."
+    }
+  ]
+}

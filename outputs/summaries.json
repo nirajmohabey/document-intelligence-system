@@ -1,0 +1,242 @@
+[
+  {
+    "document_id": "test_0",
+    "summary": "John Sutter: I see signs of a revolution everywhere in the news, op-ed pages, and on state ballots . He says a majority of Americans favor medical marijuana legalization, with 77% supporting it for medical purposes . Sutter says he has seen the revolution in surprising places, including among his own family .",
+    "topics": [
+      {
+        "topic_id": 0,
+        "label_terms": [
+          "said",
+          "new",
+          "year",
+          "people",
+          "time",
+          "years"
+        ]
+      }
+    ],
+    "keywords": [
+      "marijuana",
+      "revolution",
+      "medicine",
+      "plant",
+      "legalization",
+      "patients"
+    ],
+    "article_char_len": 7988,
+    "importance_score": 1.0,
+    "importance_raw": 0.5947,
+    "high_signal": true,
+    "category": "marijuana"
+  },
+  {
+    "document_id": "test_1",
+    "summary": "Baby-faced boy from Memphis, Tennessee, posts pictures of 'gang life' He has amassed more than 3,000 followers on Twitter with pictures and videos . Tweets include 'gang sh** n****', 'f*** da police', and 'gang b****' Critics have called his posts 'sad' and 'sadd' and say he has had a tough year .",
+    "topics": [
+      {
+        "topic_id": 3,
+        "label_terms": [
+          "said",
+          "year",
+          "mr",
+          "old",
+          "years",
+          "new"
+        ]
+      }
+    ],
+    "keywords": [
+      "memphis",
+      "little boy",
+      "gang",
+      "guns",
+      "backlash",
+      "boy"
+    ],
+    "article_char_len": 2478,
+    "importance_score": 0.0506,
+    "importance_raw": 0.539,
+    "high_signal": false,
+    "category": "memphis"
+  },
+  {
+    "document_id": "test_2",
+    "summary": "New Jersey's largest teacher's union is calling him out for his 'nasty and disrespectful' behavior at a town hall meeting Tuesday night . Kathy Mooney, a high school English Teacher from Roselle Park, questioned Christie's motivations behind a $225million legal settlement with oil company ExxonMobil . The state originally wanted $8.9billion from the oil company, and Mooney says that would have had a huge impact on pensions for public employees . 'I know that you could have gotten more money, on the dollar,' Mooney said . Christie quickly responded: 'You do know that? Really? You know that?'",
+    "topics": [
+      {
+        "topic_id": 3,
+        "label_terms": [
+          "said",
+          "year",
+          "mr",
+          "old",
+          "years",
+          "new"
+        ]
+      }
+    ],
+    "keywords": [
+      "teacher",
+      "tuesday night",
+      "bullied",
+      "hall",
+      "nj",
+      "union"
+    ],
+    "article_char_len": 2995,
+    "importance_score": 0.4595,
+    "importance_raw": 0.563,
+    "high_signal": false,
+    "category": "teacher"
+  },
+  {
+    "document_id": "test_3",
+    "summary": "The slim and toned blogger says the negative comments on her YouTube channel have become especially nasty lately, and have even made her cry . In a new video, she strips down to her underwear and manipulates her body in a simulation of real-life Photoshop .",
+    "topics": [
+      {
+        "topic_id": 3,
+        "label_terms": [
+          "said",
+          "year",
+          "mr",
+          "old",
+          "years",
+          "new"
+        ]
+      }
+    ],
+    "keywords": [
+      "comments",
+      "negative comments",
+      "youtube",
+      "fat",
+      "viewers",
+      "fitness"
+    ],
+    "article_char_len": 4238,
+    "importance_score": 0.0,
+    "importance_raw": 0.536,
+    "high_signal": false,
+    "category": "comments"
+  },
+  {
+    "document_id": "test_4",
+    "summary": "Aaron Cook has been granted citizenship by Moldova . The British taekwondo star has refused to fight for Great Britain since May 2012 . The 24-year-old plans to compete for Moldova in Rio 2016 . Cook was overlooked for the Great Britain squad at London 2012 .",
+    "topics": [
+      {
+        "topic_id": 2,
+        "label_terms": [
+          "league",
+          "club",
+          "said",
+          "year",
+          "season",
+          "world"
+        ]
+      }
+    ],
+    "keywords": [
+      "london 2012",
+      "cook",
+      "taekwondo",
+      "olympic",
+      "overlooked",
+      "rio"
+    ],
+    "article_char_len": 2626,
+    "importance_score": 0.4067,
+    "importance_raw": 0.5599,
+    "high_signal": false,
+    "category": "london_2012"
+  },
+  {
+    "document_id": "test_5",
+    "summary": "Floyd Mayweather vs Manny Pacquiao is billed as the most lucrative bout in boxing history . Floyd Mayweather and Manny Pacziao will fight in Las Vegas on May 2 . Iyanna Mayweather has been spending time in her father Floyd's training camp . I'm amazed by her dad's work ethic in the gym and is amazed by his jump rump skills .",
+    "topics": [
+      {
+        "topic_id": 4,
+        "label_terms": [
+          "said",
+          "people",
+          "cnn",
+          "government",
+          "president",
+          "obama"
+        ]
+      }
+    ],
+    "keywords": [
+      "mayweather",
+      "dad",
+      "pacquiao",
+      "gym",
+      "floyd",
+      "training"
+    ],
+    "article_char_len": 1662,
+    "importance_score": 0.6489,
+    "importance_raw": 0.5741,
+    "high_signal": false,
+    "category": "mayweather"
+  },
+  {
+    "document_id": "test_6",
+    "summary": "Arsenal boss Arsene Wenger admits he is concerned by Theo Walcott's confidence . Walcott struggled for England in their 1-1 draw with Italy on Tuesday night . The Gunners winger was replaced by Ross Barkley after 55 minutes of the game . Wenger says he will speak with Walcott but believes he is 'strong enough'",
+    "topics": [
+      {
+        "topic_id": 2,
+        "label_terms": [
+          "league",
+          "club",
+          "said",
+          "year",
+          "season",
+          "world"
+        ]
+      }
+    ],
+    "keywords": [
+      "walcott",
+      "wenger",
+      "theo",
+      "confidence",
+      "teams",
+      "55 minutes"
+    ],
+    "article_char_len": 4825,
+    "importance_score": 0.4918,
+    "importance_raw": 0.5649,
+    "high_signal": false,
+    "category": "walcott"
+  },
+  {
+    "document_id": "test_7",
+    "summary": "An Australian doctor is the face of the latest Islamic State propaganda video in which the terrorist organisation announces the launch of its own health service in Syria . The video shows a man with an Australian accent who calls himself 'Abu Yusuf' and calls on foreign doctors to travel to the ISIS stronghold Raqqa to help launch the Islamic State Health Service . The vision shows Yusuf handling babies in a maternity ward while wearing western-style blue surgical scrubs and a stethoscope . He claims to be sad he delayed travelling to Syria for so long .",
+    "topics": [
+      {
+        "topic_id": 4,
+        "label_terms": [
+          "said",
+          "people",
+          "cnn",
+          "government",
+          "president",
+          "obama"
+        ]
+      }
+    ],
+    "keywords": [
+      "islamic",
+      "abu",
+      "syria",
+      "ahmed",
+      "sami",
+      "left right"
+    ],
+    "article_char_len": 6066,
+    "importance_score": 0.6974,
+    "importance_raw": 0.5769,
+    "high_signal": true,
+    "category": "islamic"
+  }
+]

@@ -1,0 +1,53 @@
+# Smaller caps for smoke tests / CPU (full run: use default.yaml)
+seed: 42
+
+dataset:
+  name: cnn_dailymail
+  config: "3.0.0"
+
+data:
+  max_train_for_topic_fit: 400
+  max_eval_samples: 8
+  min_article_chars: 200
+
+model:
+  summarization_model: sshleifer/distilbart-cnn-12-6
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  max_input_tokens: 1024
+  max_summary_tokens: 160
+  min_summary_tokens: 12
+  summary_batch_size: 2
+  num_beams: 2
+  length_penalty: 1.0
+  no_repeat_ngram_size: 3
+  torch_dtype: float32
+
+topics:
+  n_clusters: 5
+  random_state: 42
+  max_features_label: 12
+
+keywords:
+  keyphrase_ngram_range: [1, 2]
+  top_n: 6
+  max_features: 60000
+
+performance:
+  parallel_stages: true
+  embedding_batch_size: 32
+  diversity_encode_batch_size: 32
+  cluster_label_max_workers: 2
+  keyword_max_workers: 2
+  min_rows_for_parallel_keywords: 4
+  show_encoder_progress: false
+  log_level: INFO
+
+ranking:
+  keyword_weight: 0.35
+  compression_weight: 0.25
+  length_weight: 0.20
+  topic_rarity_weight: 0.20
+  high_signal_percentile: 0.75
+
+outputs:
+  dir: outputs

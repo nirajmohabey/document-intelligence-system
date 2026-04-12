@@ -1,0 +1,68 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "n_clusters": 5,
+  "train_documents_used": 400,
+  "fit_split": "train",
+  "topics": [
+    {
+      "topic_id": 0,
+      "label_terms": [
+        "said",
+        "new",
+        "year",
+        "people",
+        "time",
+        "years"
+      ],
+      "train_support": 122
+    },
+    {
+      "topic_id": 1,
+      "label_terms": [
+        "said",
+        "police",
+        "court",
+        "year",
+        "told",
+        "home"
+      ],
+      "train_support": 82
+    },
+    {
+      "topic_id": 2,
+      "label_terms": [
+        "league",
+        "club",
+        "said",
+        "year",
+        "season",
+        "world"
+      ],
+      "train_support": 56
+    },
+    {
+      "topic_id": 3,
+      "label_terms": [
+        "said",
+        "year",
+        "mr",
+        "old",
+        "years",
+        "new"
+      ],
+      "train_support": 72
+    },
+    {
+      "topic_id": 4,
+      "label_terms": [
+        "said",
+        "people",
+        "cnn",
+        "government",
+        "president",
+        "obama"
+      ],
+      "train_support": 68
+    }
+  ]
+}
