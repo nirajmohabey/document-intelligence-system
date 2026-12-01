@@ -1,8 +1,6 @@
 # Document Intelligence System
 
-## Executive summary
-
-This repository implements an end-to-end **document intelligence** pipeline over the public **CNN/DailyMail** summarization corpus: transformer-based abstractive summaries, embedding-driven topic discovery with no test-time leakage, train-fitted TF–IDF keyphrases, ROUGE evaluation, and structured JSON outputs with lightweight ranking and high-signal flags. A single entrypoint (`run.py`) downloads data and models on first run and writes reproducible artifacts under `outputs/`.
+`python run.py` summarizes CNN/DailyMail articles, groups them by topic, and extracts keyphrases. The first run downloads the data and models. Results and ROUGE scores are written to `outputs/`.
 
 ## Problem
 
