@@ -30,6 +30,10 @@ Reproducibility: fixed RNG seeds (NumPy, Python, PyTorch) and deterministic subs
 
 ## Modeling
 
+Use Python 3.11 or newer. Both bundled configurations load the same two approved checkpoints. `models/checkpoints.py` pins the Hub commits and verifies each file against SHA-256 before loading. DistilBART uses the upstream [safetensors conversion](https://huggingface.co/sshleifer/distilbart-cnn-12-6/discussions/29). Custom YAML can change generation and clustering settings. Changing either model requires updating its reviewed file list and revision in code.
+
+Run the offline loader tests with `python -m unittest discover -s tests`.
+
 - **Summarization:** `sshleifer/distilbart-cnn-12-6` — distilled BART fine-tuned for CNN/DailyMail-style news. Configurable beam width (`num_beams`), caps, and batch size; batched `generate` with per-document fallback on failures.
 - **Topics:** `sentence-transformers/all-MiniLM-L6-v2` embeddings; KMeans (`n_clusters` in config). Cluster **human-readable labels** are top TF-IDF n-grams computed **within** each cluster on the training subset.
 - **Keywords:** Per-document sparse TF–IDF terms (n-grams); vectorizer fit on the **train** subset only so inverse-document-frequency statistics never see evaluation articles.
