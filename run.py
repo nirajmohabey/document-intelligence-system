@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
 from evaluation.metrics import compute_diversity, compute_rouge, qualitative_examples
 from insights.generator import build_records, extract_keywords
 from insights.ranking import add_decision_fields
+from models.checkpoints import EMBEDDER, SUMMARIZER, require_model
 from models.summarizer import SummarizationModel
 from models.topics import TopicModel
 from pipeline.dataset import load_cnn_dailymail
@@ -50,6 +51,8 @@ def load_config(path: Path) -> dict:
         data = yaml.safe_load(f)
     if not isinstance(data, dict):
         raise ValueError("Config must be a mapping at top level.")
+    require_model(data["model"]["summarization_model"], SUMMARIZER)
+    require_model(data["model"]["embedding_model"], EMBEDDER)
     return data
 
 

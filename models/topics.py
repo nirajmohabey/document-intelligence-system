@@ -9,6 +9,8 @@ from sklearn.cluster import KMeans
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sentence_transformers import SentenceTransformer
 
+from models.checkpoints import EMBEDDER, checkpoint
+
 
 def _encoder_uses_cuda(encoder: SentenceTransformer) -> bool:
     try:
@@ -29,7 +31,10 @@ class TopicModel:
         self.n_clusters = n_clusters
         self.random_state = random_state
         self.max_features_label = max_features_label
-        self._encoder = SentenceTransformer(embedding_model)
+        self._encoder = SentenceTransformer(
+            checkpoint(embedding_model, EMBEDDER), trust_remote_code=False, local_files_only=True,
+            model_kwargs={"use_safetensors": True, "use_kernels": False},
+        )
         self._kmeans: KMeans | None = None
 
     def fit(

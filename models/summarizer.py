@@ -8,6 +8,8 @@ from typing import Any
 import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
+from models.checkpoints import SUMMARIZER, checkpoint
+
 logger = logging.getLogger(__name__)
 
 
@@ -34,11 +36,11 @@ class SummarizationModel:
         self.no_repeat_ngram_size = int(no_repeat_ngram_size)
         dtype = torch.float16 if torch_dtype == "float16" and torch.cuda.is_available() else torch.float32
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        try:
-            self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name, dtype=dtype)
-        except TypeError:
-            self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name, torch_dtype=dtype)
+        directory = checkpoint(model_name, SUMMARIZER)
+        self.tokenizer = AutoTokenizer.from_pretrained(directory, trust_remote_code=False, local_files_only=True)
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(
+            directory, dtype=dtype, trust_remote_code=False, use_safetensors=True, local_files_only=True
+        )
         self.model.to(self.device)
         self.model.eval()
 
