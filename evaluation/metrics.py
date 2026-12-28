@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-import itertools
+from math import comb, isqrt
+
 import numpy as np
 from rouge_score import rouge_scorer
 from sentence_transformers import SentenceTransformer
@@ -51,6 +52,29 @@ def qualitative_examples(
     return out
 
 
+def sample_pairs(n: int, max_pairs: int, seed: int = 42) -> list[tuple[int, int]]:
+    """
+    Up to max_pairs different (i, j) with i < j < n. All pairs when they fit.
+
+    Draws pair numbers first and works out each pair from its number, so memory follows
+    max_pairs and not the number of possible pairs. Pairs are numbered in the order
+    (0, 1), (0, 2), ..., (n-2, n-1).
+    """
+    total = comb(n, 2)
+    if max_pairs <= 0 or total == 0:
+        return []
+    if total <= max_pairs:
+        return [(i, j) for i in range(n) for j in range(i + 1, n)]
+    chosen = np.random.default_rng(seed).choice(total, size=max_pairs, replace=False)
+    pairs: list[tuple[int, int]] = []
+    for number in chosen:
+        # Count back from the last pair. The final k(k+1)/2 pairs start at n-1-k or later.
+        behind = total - 1 - int(number)
+        k = (isqrt(8 * behind + 1) - 1) // 2
+        pairs.append((n - 2 - k, n - 1 - (behind - comb(k + 1, 2))))
+    return pairs
+
+
 def compute_diversity(
     texts: list[str],
     encoder: SentenceTransformer,
@@ -74,11 +98,7 @@ def compute_diversity(
     norms = np.linalg.norm(emb, axis=1, keepdims=True) + 1e-12
     emb = emb / norms
     n = len(texts)
-    pairs = list(itertools.combinations(range(n), 2))
-    rng = np.random.default_rng(42)
-    if len(pairs) > max_pairs:
-        idx = rng.choice(len(pairs), size=max_pairs, replace=False)
-        pairs = [pairs[int(i)] for i in idx]
+    pairs = sample_pairs(n, max_pairs)
     dists: list[float] = []
     for i, j in pairs:
         sim = float(np.dot(emb[i], emb[j]))

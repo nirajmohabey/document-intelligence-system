@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from datasets import Dataset, DatasetDict, load_dataset
 
 
@@ -36,9 +34,10 @@ def subset_dataset(ds: Dataset, max_rows: int | None, seed: int) -> Dataset:
 
 
 def attach_doc_ids(ds: Dataset, split_name: str, id_column: str = "document_id") -> Dataset:
-    """Stable string ids: split_name + row index."""
+    """
+    String ids: split name + row number in the source split.
 
-    def add_id(_: dict, i: int) -> dict[str, Any]:
-        return {id_column: f"{split_name}_{i}"}
-
-    return ds.map(add_id, with_indices=True)
+    Call this before shuffling or filtering. An id then names the same article for any
+    seed or row cap.
+    """
+    return ds.add_column(id_column, [f"{split_name}_{i}" for i in range(len(ds))])

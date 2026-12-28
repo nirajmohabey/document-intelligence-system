@@ -24,15 +24,12 @@ def prepare_splits(
 
     Topic model is fit on train_fit only. Metrics and insights use test_eval only.
     """
-    train = ds_dict["train"]
-    val = ds_dict["validation"]
-    test = ds_dict["test"]
+    # Name rows before sampling, so each id points at its source row.
+    train = attach_doc_ids(ds_dict["train"], "train")
+    val = attach_doc_ids(ds_dict["validation"], "validation")
+    test = attach_doc_ids(ds_dict["test"], "test")
 
     train_fit = subset_dataset(train, max_train_for_topic_fit, seed)
     test_eval = subset_dataset(test, max_eval_samples, seed)
-
-    train_fit = attach_doc_ids(train_fit, "train")
-    val = attach_doc_ids(val, "validation")
-    test_eval = attach_doc_ids(test_eval, "test")
 
     return train_fit, val, test_eval

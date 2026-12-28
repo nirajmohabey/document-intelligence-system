@@ -32,7 +32,7 @@ Reproducibility: fixed RNG seeds (NumPy, Python, PyTorch) and deterministic subs
 
 Use Python 3.11 or newer. Both bundled configurations load the same two approved checkpoints. `models/checkpoints.py` pins the Hub commits and verifies each file against SHA-256 before loading. DistilBART uses the upstream [safetensors conversion](https://huggingface.co/sshleifer/distilbart-cnn-12-6/discussions/29). Custom YAML can change generation and clustering settings. Changing either model requires updating its reviewed file list and revision in code.
 
-Run the offline loader tests with `python -m unittest discover -s tests`.
+Run the offline tests with `python -m unittest discover -s tests`. They cover the model loaders, pair sampling and document IDs.
 
 - **Summarization:** `sshleifer/distilbart-cnn-12-6` — distilled BART fine-tuned for CNN/DailyMail-style news. Configurable beam width (`num_beams`), caps, and batch size; batched `generate` with per-document fallback on failures.
 - **Topics:** `sentence-transformers/all-MiniLM-L6-v2` embeddings; KMeans (`n_clusters` in config). Cluster **human-readable labels** are top TF-IDF n-grams computed **within** each cluster on the training subset.
@@ -42,7 +42,7 @@ Run the offline loader tests with `python -m unittest discover -s tests`.
 
 - **ROUGE:** `rouge-score` with stemmer; macro-averaged precision/recall/F1 for ROUGE-1, ROUGE-2, ROUGE-L over the evaluated test subset.
 - **Qualitative:** Three random examples (seeded) with truncated reference and prediction in `evaluation.json`.
-- **Diversity:** Mean pairwise cosine distance of summary embeddings (subsampled pairs for cost), reported under `summary_diversity`.
+- **Diversity:** Mean pairwise cosine distance of summary embeddings (up to 500 different pairs, drawn without listing them all), reported under `summary_diversity`.
 
 ## Outputs
 
@@ -51,6 +51,8 @@ Run the offline loader tests with `python -m unittest discover -s tests`.
 | `outputs/summaries.json` | List of records: `document_id`, `summary`, `topics` ( `topic_id` + `label_terms` ), `keywords`, ranking fields (`importance_score`, `high_signal`, `category`), `article_char_len`. |
 | `outputs/topics.json` | Global topic catalog: `label_terms`, `train_support` per `topic_id`, embedding model id, documents used for fit. |
 | `outputs/evaluation.json` | ROUGE aggregates, diversity stats, qualitative slice, dataset and model metadata. |
+
+`document_id` is the split name plus the row number in the source split, such as `test_4711`. It names the same article for any seed or row cap. The committed example files predate this rule. Their numbers are positions in the sampled subset.
 
 Run:
 
