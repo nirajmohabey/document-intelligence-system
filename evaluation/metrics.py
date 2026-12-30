@@ -28,6 +28,20 @@ def compute_rouge(predictions: list[str], references: list[str]) -> dict[str, di
     return agg
 
 
+def finished_summaries(
+    summaries: list[str], references: list[str], doc_ids: list[str]
+) -> tuple[list[str], list[str], list[str], list[str]]:
+    """Separate documents without a summary, so a failure is counted and not averaged in as a 0.
+
+    Returns the summaries, references and ids that can be scored, then the failed ids.
+    """
+    done = [i for i, summary in enumerate(summaries) if summary.strip()]
+    if not done:
+        raise RuntimeError("No document was summarized. See the warnings above for the cause.")
+    failed = [doc_id for doc_id, summary in zip(doc_ids, summaries) if not summary.strip()]
+    return [summaries[i] for i in done], [references[i] for i in done], [doc_ids[i] for i in done], failed
+
+
 def qualitative_examples(
     predictions: list[str],
     references: list[str],

@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from evaluation.metrics import compute_diversity, compute_rouge, qualitative_examples
+from evaluation.metrics import compute_diversity, compute_rouge, finished_summaries, qualitative_examples
 from insights.generator import build_records, extract_keywords
 from insights.ranking import add_decision_fields
 from models.checkpoints import EMBEDDER, SUMMARIZER, require_model
@@ -286,11 +286,14 @@ def main() -> None:
     )
 
     t_eval0 = time.perf_counter()
-    rouge_scores = compute_rouge(summaries, eval_refs)
-    examples = qualitative_examples(summaries, eval_refs, doc_ids, k=3, seed=seed)
+    scored, scored_refs, scored_ids, failed_ids = finished_summaries(summaries, eval_refs, doc_ids)
+    if failed_ids:
+        logger.warning("%s of %s documents have no summary and are not scored", len(failed_ids), len(summaries))
+    rouge_scores = compute_rouge(scored, scored_refs)
+    examples = qualitative_examples(scored, scored_refs, scored_ids, k=3, seed=seed)
     div_bs = int(pcfg.get("diversity_encode_batch_size", emb_bs))
     diversity = compute_diversity(
-        summaries,
+        scored,
         topic_model.encoder,
         encode_batch_size=div_bs,
     )
@@ -322,6 +325,8 @@ def main() -> None:
         "config": cfg["dataset"]["config"],
         "eval_split": "test",
         "num_documents": len(eval_articles),
+        "num_scored": len(scored),
+        "failed_document_ids": failed_ids,
         "summarization_model": cfg["model"]["summarization_model"],
         "rouge": rouge_scores,
         "summary_diversity": diversity,
